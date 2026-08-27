@@ -1,0 +1,43 @@
+[project]
+name = "littlebook"
+version = "0.1.0"
+description = "From-scratch implementations and empirical audit of Fleuret's The Little Book of Deep Learning"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.4"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov",
+    "ruff>=0.6",
+    "jupyterlab",
+    "ipykernel",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Project-specific
+.venv/
+results/**/*.png
+results/**/*.npz
+results/**/*.csv
+data/raw/
+data/processed/
+*.pt
+*.ckpt
+wandb/
